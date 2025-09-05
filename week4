@@ -1,25 +1,33 @@
 
-with open("input.txt", "w") as file:
-    file.write("This is the first line of text.\n")
-    file.write("Here is the second line.\n")
-    file.write("The third line is also here.\n")
-    file.write("Now comes the fourth line.\n")
-    file.write("Finally, this is the fifth line.\n")
+try:
+    with open("input.txt", "r") as infile:
+        content = infile.read()
+
+    
+    modified_content = content.upper()
+
+    with open("output.txt", "w") as outfile:
+        outfile.write(modified_content)
+
+    print("✅ File has been successfully modified and written to output.txt")
+
+except FileNotFoundError:
+    print("⚠️ input.txt does not exist. Please create the file first.")
 
 
-with open("input.txt", "r") as file:
-    content = file.read()
 
 
-word_count = len(content.split())
+filename = input("Enter the filename to open: ")
 
+try:
+    with open(filename, "r") as f:
+        data = f.read()
+        print("📂 File content:\n")
+        print(data)
 
-processed_text = content.upper()
-
-
-with open("output.txt", "w") as file:
-    file.write(processed_text)
-    file.write(f"\n\nWORD COUNT: {word_count}\n")
-
-
-print("✅ output.txt has been created successfully with processed text and word count.")
+except FileNotFoundError:
+    print(f"❌ Error: The file '{filename}' was not found.")
+except PermissionError:
+    print(f"🔒 Error: You don’t have permission to read '{filename}'.")
+except Exception as e:
+    print(f"⚠️ An unexpected error occurred: {e}")
