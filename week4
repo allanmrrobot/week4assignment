@@ -1,0 +1,25 @@
+
+with open("input.txt", "w") as file:
+    file.write("This is the first line of text.\n")
+    file.write("Here is the second line.\n")
+    file.write("The third line is also here.\n")
+    file.write("Now comes the fourth line.\n")
+    file.write("Finally, this is the fifth line.\n")
+
+
+with open("input.txt", "r") as file:
+    content = file.read()
+
+
+word_count = len(content.split())
+
+
+processed_text = content.upper()
+
+
+with open("output.txt", "w") as file:
+    file.write(processed_text)
+    file.write(f"\n\nWORD COUNT: {word_count}\n")
+
+
+print("✅ output.txt has been created successfully with processed text and word count.")
